@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>SKILLMATCH AI — History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body class="app-page">
+    <div class="app-shell">
+        <header class="app-nav">
+            <a href="{{ url_for('home') }}" class="app-brand"><span>SKILLMATCH</span> AI</a>
+            <nav class="app-nav-links">
+                <a href="{{ url_for('home') }}">Dashboard</a>
+                <a class="active" href="{{ url_for('history') }}">History</a>
+                <a href="{{ url_for('report') }}">Report</a>
+            </nav>
+            <a href="{{ url_for('home') }}#get-started" class="nav-outline">＋ NEW ANALYSIS</a>
+        </header>
+        <main class="dashboard-main">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}<div class="flash-stack" role="status" aria-live="polite">{% for category, message in
+                messages %}<p class="flash-message {{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+            {% endwith %}
+            <section class="dashboard-welcome reveal active">
+                <div>
+                    <span class="eyebrow">RECOMMENDATION MEMORY</span>
+                    <h1>Analysis <span>history.</span></h1>
+                    <p>Review previously generated job recommendations and match signals.</p>
+                </div>
+                <div class="profile-chip">
+                    <div class="avatar">↺</div>
+                    <div>
+                        <strong>SKILLMATCH AI</strong>
+                        <small>Recommendation archive</small>
+                    </div>
+                </div>
+            </section>
+            <section class="history-toolbar reveal">
+                <div>
+                    <span class="eyebrow">PAST RESULTS</span>
+                    <h2>Recommendation History</h2>
+                </div>
+                <div class="history-actions">
+                    <form method="POST" action="{{ url_for('clear_history') }}"
+                        onsubmit="return confirm('Clear all saved recommendation history? This cannot be undone.');">
+                        <button type="submit" class="clear-history-btn">CLEAR HISTORY</button>
+                    </form>
+                    <input id="historySearch" class="history-search" type="search"
+                        placeholder="Search jobs, companies or skills..." aria-label="Search recommendation history">
+                </div>
+            </section>
+            {% if history|default([], true) %}
+            <div class="history-list">
+                {% for item in history|default([], true) %}
+                <article class="history-card reveal" data-search="{{ item|join(' ')|e }}">
+                    <div class="history-index">{{ "%02d"|format(loop.index) }}</div>
+                    <div class="history-main">
+                        <div class="history-top">
+                            <div>
+                                <span class="history-candidate">Recommendation record</span>
+                                <h3>{{ job_details[item[1]]['job_title'] if item[1] in job_details else 'Job
+                                    Recommendation' }}</h3>
+                                <p class="company">{{ job_details[item[1]]['company'] if item[1] in job_details else
+                                    'SKILLMATCH AI' }}</p>
+                            </div>
+                            <div class="history-score">
+                                <strong>{{ item[2] }}%</strong>
+                                <span>match</span>
+                            </div>
+                        </div>
+                        <div class="history-skills">
+                            <div>
+                                <span class="tiny-label">MATCHED SKILLS</span>
+                                <div class="skill-list">
+                                    {% if item[3] %}
+                                    {% for skill in item[3].split(', ') %}
+                                    <span class="skill matched">{{ skill }}</span>
+                                    {% endfor %}
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div>
+                                <span class="tiny-label">SKILL GAPS</span>
+                                <div class="skill-list">
+                                    {% if item[4] %}
+                                    {% for skill in item[4].split(', ') %}
+                                    <span class="skill missing">{{ skill }}</span>
+                                    {% endfor %}
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            <div id="historyEmpty" class="empty-search" hidden>No matching history found.</div>
+            {% else %}
+            <section class="empty-state reveal active">
+                <div class="empty-icon">↺</div>
+                <h2>No recommendation history yet.</h2>
+                <p>Run your first analysis and SKILLMATCH AI will start building your recommendation archive.</p>
+                <a href="/" class="primary-btn">START FIRST ANALYSIS →</a>
+            </section>
+            {% endif %}
+        </main>
+        <footer class="app-footer">
+            <strong>SKILLMATCH AI</strong>
+            <span>AI • MACHINE LEARNING • CAREER INTELLIGENCE</span>
+            <span>© 2026 SKILLMATCH AI • Academic Mini Project</span>
+        </footer>
+    </div>
+</body>
+
+</html>

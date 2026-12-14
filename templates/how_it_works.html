@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#030914">
+    <title>How It Works | SKILLMATCH AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+    <div class="shell">
+        <header class="topbar"><a class="brand" href="{{ url_for('home') }}">SKILLMATCH <span>AI</span></a>
+            <nav aria-label="Main navigation"><a href="{{ url_for('home') }}">Home</a><a
+                    href="{{ url_for('how_it_works') }}" class="active">How It Works</a><a
+                    href="{{ url_for('features') }}">Features</a><a href="{{ url_for('about') }}">About</a><a
+                    href="{{ url_for('history') }}">History</a><a href="{{ url_for('report') }}">Report</a></nav>
+        </header>
+        <main>
+            <div class="eyebrow">THE PROCESS</div>
+            <h1>From your profile to <span>relevant job matches.</span></h1>
+            <p class="lead">Follow these steps to see how SKILLMATCH AI turns profile information into job
+                recommendations.</p>
+            <div class="cards">
+                <section class="card">
+                    <div class="num">STEP 01</div>
+                    <h2>Build your profile</h2>
+                    <p>Enter your name, email, experience level, and skills to create a candidate profile.</p>
+                </section>
+                <section class="card">
+                    <div class="num">STEP 02</div>
+                    <h2>Add your resume</h2>
+                    <p>Optionally upload a PDF or DOCX resume. The app extracts text and identifies relevant skills.</p>
+                </section>
+                <section class="card">
+                    <div class="num">STEP 03</div>
+                    <h2>Review job matches</h2>
+                    <p>The recommendation engine compares your skills with the local job dataset and presents relevant
+                        matches and skill gaps.</p>
+                </section>
+            </div>
+            <section class="panel">
+                <h2>How matching works</h2>
+                <p>SKILLMATCH AI processes skills from your profile and resume, compares them with job requirements, and
+                    ranks available jobs by relevance. Results depend on the information you provide and the current
+                    dataset.</p>
+            </section>
+            <a class="cta" href="{{ url_for('home') }}#get-started">Get Started →</a>
+        </main>
+        <footer><span>SKILLMATCH AI · AI-Powered Skill-Based Job Recommendation System</span><span>B.Tech CSE (AI/ML)
+                Mini Project</span></footer>
+    </div>
+</body>
+
+</html>

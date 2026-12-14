@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>SKILLMATCH AI — Career Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body class="app-page report-page">
+    <div class="app-shell">
+        <header class="app-nav report-nav">
+            <a href="{{ url_for('home') }}" class="app-brand"><span>SKILLMATCH</span> AI</a>
+            <nav class="app-nav-links">
+                <a href="{{ url_for('home') }}">Dashboard</a>
+                <a href="{{ url_for('history') }}">History</a>
+                <a class="active" href="{{ url_for('report') }}">Report</a>
+            </nav>
+            <button onclick="window.print()" class="nav-outline print-hide">🖨 PRINT / PDF</button>
+        </header>
+        <main class="report-wrapper">
+            <section class="report-hero reveal active">
+                <div>
+                    <span class="eyebrow">AI CAREER ASSESSMENT</span>
+                    <h1>Your personalized <span>match report.</span></h1>
+                    <p>Generated from your skills, experience and recommendation engine.</p>
+                </div>
+                <div class="report-mark">SM<span>AI</span></div>
+            </section>
+            <section class="report-profile reveal">
+                <div class="report-avatar">{{ (name|default('C', true))[:1]|upper }}</div>
+                <div class="report-person">
+                    <span class="eyebrow">CANDIDATE</span>
+                    <h2>{{ name|default('Candidate', true) }}</h2>
+                    <p>Experience level: <strong>{{ experience|default('Not provided', true) }}</strong></p>
+                </div>
+                <div class="report-skill-count">
+                    <strong>{{ skills|default([], true)|length }}</strong>
+                    <span>SKILLS DETECTED</span>
+                </div>
+            </section>
+            <section class="report-section reveal">
+                <div class="section-heading left">
+                    <span>01 / PROFILE ANALYSIS</span>
+                    <h2>Detected skills</h2>
+                    <p>Technical skills identified from the submitted profile and resume.</p>
+                </div>
+                <div class="skill-list large-skills">
+                    {% for skill in skills|default([], true) %}
+                    <span class="skill matched">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </section>
+            {% if jobs|default([], true) %}
+            <section class="report-section reveal">
+                <div class="section-heading left">
+                    <span>02 / TOP MATCHES</span>
+                    <h2>Recommended opportunities</h2>
+                    <p>Your highest-ranked roles based on the current analysis.</p>
+                </div>
+                <div class="report-ranking">
+                    {% for job in jobs|default([], true) %}
+                    <article class="report-job {% if loop.first %}report-best{% endif %}">
+                        <div class="rank-number">{{ "%02d"|format(loop.index) }}</div>
+                        <div class="report-job-main">
+                            <div>
+                                <span class="report-company">{{ job.company }}</span>
+                                <h3>{{ job.job_title }}</h3>
+                            </div>
+                            <div class="report-score">
+                                <strong>{{ job.match_score }}%</strong>
+                                <span>MATCH</span>
+                            </div>
+                        </div>
+                        <div class="report-bar">
+                            <div style="width:{{ job.match_score }}%"></div>
+                        </div>
+                        <div class="report-job-grid">
+                            <div>
+                                <span class="tiny-label">MATCHED SKILLS</span>
+                                <div class="skill-list">
+                                    {% if job.matched_skills %}
+                                    {% for skill in job.matched_skills.split(', ') %}
+                                    <span class="skill matched">{{ skill }}</span>
+                                    {% endfor %}
+                                    {% else %}
+                                    <span class="none">None</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div>
+                                <span class="tiny-label">SKILL GAPS</span>
+                                <div class="skill-list">
+                                    {% if job.missing_skills %}
+                                    {% for skill in job.missing_skills.split(', ') %}
+                                    <span class="skill missing">{{ skill }}</span>
+                                    {% endfor %}
+                                    {% else %}
+                                    <span class="skill matched">All matched</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="report-reason">AI SIGNAL — {{ job.job_reason }}</div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+            {% else %}
+            <section class="empty-state reveal active">
+                <div class="empty-icon">◎</div>
+                <h2>No recommendations to report</h2>
+                <p>No job results were supplied for this report. Run a new analysis after adding skills or uploading a
+                    readable resume.</p><a href="{{ url_for('home') }}#get-started" class="primary-btn">RUN NEW ANALYSIS
+                    →</a>
+            </section>
+            {% endif %}
+            <section class="report-section report-insight-grid reveal">
+                <div class="insight-panel">
+                    <span class="eyebrow">03 / LEARNING SIGNALS</span>
+                    <h2>Close your skill gaps.</h2>
+                    <p>Use the missing-skill recommendations from your top roles as a practical learning roadmap.</p>
+                    {% if jobs|default([], true) %}
+                    {% for job in (jobs|default([], true))[:3] %}
+                    {% if job.learning_suggestions %}
+                    {% for suggestion in job.learning_suggestions[:2] %}
+                    <div class="report-learning">◆ {{ suggestion }}</div>
+                    {% endfor %}
+                    {% endif %}
+                    {% endfor %}
+                    {% endif %}
+                </div>
+                <div class="insight-panel dark-panel">
+                    <span class="eyebrow">NEXT STEP</span>
+                    <h2>Run the intelligence loop again.</h2>
+                    <p>Build missing skills, update your resume and compare your new result with this analysis.</p>
+                    <a href="{{ url_for('home') }}#get-started" class="primary-btn">RUN NEW ANALYSIS →</a>
+                </div>
+            </section>
+            <section class="report-footer-note">
+                <span>SKILLMATCH AI</span>
+                <p>AI-Powered Skill-Based Job Recommendation System • 2026</p>
+            </section>
+        </main>
+        <footer class="app-footer">
+            <strong>SKILLMATCH AI</strong>
+            <span>AI • MACHINE LEARNING • CAREER INTELLIGENCE</span>
+            <span>© 2026 SKILLMATCH AI • Academic Mini Project</span>
+        </footer>
+    </div>
+</body>
+
+</html>

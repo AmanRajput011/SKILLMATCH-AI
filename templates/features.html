@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#030914">
+    <title>Features | SKILLMATCH AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+    <div class="shell">
+        <header class="topbar"><a class="brand" href="{{ url_for('home') }}">SKILLMATCH <span>AI</span></a>
+            <nav aria-label="Main navigation"><a href="{{ url_for('home') }}">Home</a><a
+                    href="{{ url_for('how_it_works') }}">How It Works</a><a href="{{ url_for('features') }}"
+                    class="active">Features</a><a href="{{ url_for('about') }}">About</a><a
+                    href="{{ url_for('history') }}">History</a><a href="{{ url_for('report') }}">Report</a></nav>
+        </header>
+        <main>
+            <div class="eyebrow">WHAT YOU CAN DO</div>
+            <h1>Tools to support your <span>career exploration.</span></h1>
+            <p class="lead">Explore the main features available in the current SKILLMATCH AI project.</p>
+            <div class="cards">
+                <section class="card">
+                    <div class="num">01</div>
+                    <h2>Resume parsing</h2>
+                    <p>Extract text from supported PDF and DOCX resumes.</p>
+                </section>
+                <section class="card">
+                    <div class="num">02</div>
+                    <h2>Skill extraction</h2>
+                    <p>Identify skills from resume text and combine them with skills entered manually.</p>
+                </section>
+                <section class="card">
+                    <div class="num">03</div>
+                    <h2>Job recommendations</h2>
+                    <p>Compare candidate skills and experience against available job records.</p>
+                </section>
+                <section class="card">
+                    <div class="num">04</div>
+                    <h2>Match insights</h2>
+                    <p>Review match scores, skills you already match, and skills that may be missing.</p>
+                </section>
+                <section class="card">
+                    <div class="num">05</div>
+                    <h2>Recommendation history</h2>
+                    <p>Return to saved recommendations from previous analyses.</p>
+                </section>
+                <section class="card">
+                    <div class="num">06</div>
+                    <h2>Report page</h2>
+                    <p>View a report based on the most recent candidate analysis in your session.</p>
+                </section>
+            </div>
+            <a class="cta" href="{{ url_for('home') }}#get-started">Get Started →</a>
+        </main>
+        <footer><span>SKILLMATCH AI · AI-Powered Skill-Based Job Recommendation System</span><span>B.Tech CSE (AI/ML)
+                Mini Project</span></footer>
+    </div>
+</body>
+
+</html>

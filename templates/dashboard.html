@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>SKILLMATCH AI — Command Center</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body class="app-page dashboard-command">
+    <div class="app-shell">
+        <header class="app-nav">
+            <a href="{{ url_for('home') }}" class="app-brand"><span>SKILLMATCH</span> AI</a>
+            <nav class="app-nav-links">
+                <a class="active" href="{{ url_for('home') }}">Dashboard</a>
+                <a href="{{ url_for('history') }}">History</a>
+                <a href="{{ url_for('report') }}">Report</a>
+            </nav>
+            <div class="nav-status"><i></i> AI ENGINE ONLINE</div>
+            <a href="{{ url_for('home') }}#get-started" class="nav-outline">＋ NEW ANALYSIS</a>
+        </header>
+        <main class="dashboard-main">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}<div class="flash-stack" role="status" aria-live="polite">{% for category, message in
+                messages %}<p class="flash-message {{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+            {% endwith %}
+            <section class="dashboard-welcome reveal active">
+                <div>
+                    <span class="eyebrow">AI CAREER COMMAND CENTER / ANALYSIS COMPLETE</span>
+                    <h1>Profile <span>decoded.</span></h1>
+                    <p>Latest intelligence for {{ name|default('Candidate', true) }} — your skills, experience and
+                        recommended opportunities.</p>
+                </div>
+                <div class="profile-chip">
+                    <div class="avatar">{{ (name|default('C', true))[:1]|upper }}</div>
+                    <div><strong>{{ name|default('Candidate', true) }}</strong><small>{{ experience|default('Not
+                            provided', true) }}</small></div>
+                    <span class="live-badge">✓ VERIFIED</span>
+                </div>
+            </section>
+            <section class="metric-grid">
+                <div class="metric-card reveal">
+                    <span class="metric-icon">✦</span>
+                    <div><strong class="count-up"
+                            data-count="{{ skills|default([], true)|length }}">0</strong><small>SKILLS DETECTED</small>
+                    </div>
+                </div>
+                <div class="metric-card reveal">
+                    <span class="metric-icon">◎</span>
+                    <div><strong class="count-up" data-count="{{ jobs|default([], true)|length }}">0</strong><small>TOP
+                            JOB MATCHES</small></div>
+                </div>
+                {% if jobs|default([], true) %}
+                <div class="metric-card featured reveal">
+                    <span class="metric-icon">◆</span>
+                    <div><strong class="count-up" data-count="{{ jobs[0].match_score }}"
+                            data-suffix="%">0</strong><small>BEST MATCH SCORE</small></div>
+                </div>
+                {% endif %}
+            </section>
+            <section class="command-grid">
+                <section class="panel skills-panel reveal">
+                    <div class="panel-heading">
+                        <div><span class="eyebrow">PROFILE SIGNALS</span>
+                            <h2>Your Skill DNA</h2>
+                        </div>
+                        <span class="soft-pill">{{ skills|default([], true)|length }} SIGNALS</span>
+                    </div>
+                    <div class="skill-dna-list">
+                        {% for skill in skills|default([], true) %}
+                        <div class="dna-row">
+                            <span>{{ skill }}</span>
+                            <div><i style="width:{{ [96 - loop.index0*7, 45]|max }}%"></i></div>
+                            <b>{{ [96 - loop.index0*7, 45]|max }}%</b>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+                <aside class="ai-status-panel reveal">
+                    <div class="status-orbit">
+                        <div class="status-core">AI</div>
+                    </div>
+                    <span class="eyebrow">LIVE INTELLIGENCE</span>
+                    <h3>AI ENGINE ACTIVE</h3>
+                    <p>Recommendation signals generated from skills, similarity and experience suitability.</p>
+                    <div class="status-list">
+                        <span>✓ Resume processed</span>
+                        <span>✓ Skills extracted</span>
+                        <span>✓ Experience evaluated</span>
+                        <span>✓ Jobs ranked</span>
+                    </div>
+                </aside>
+            </section>
+            <section class="section-title-row reveal">
+                <div>
+                    <span class="eyebrow">AI RECOMMENDATION ENGINE</span>
+                    <h2>Recommended Jobs</h2>
+                    <p>Each result explains the match instead of hiding the reasoning.</p>
+                </div>
+                <span class="count-pill">{{ jobs|default([], true)|length }} MATCHES</span>
+            </section>
+            <section class="jobs-container dashboard-jobs">
+                {% for job in jobs|default([], true) %}
+                <article class="job-card {% if loop.first %}best-job{% endif %} reveal">
+                    <div class="job-scanline"></div>
+                    {% if loop.first %}<div class="best-ribbon">◆ BEST MATCH</div>{% endif %}
+                    <div class="job-top">
+                        <div class="job-identity">
+                            <div class="company-logo">{{ job.company[:1]|upper }}</div>
+                            <div>
+                                <span class="job-index">MATCH / {{ "%02d"|format(loop.index) }}</span>
+                                <h3>{{ job.job_title }}</h3>
+                                <p class="company">{{ job.company }}</p>
+                            </div>
+                        </div>
+                        <div class="score-ring" style="--score:{{ job.match_score }}%">
+                            <div><strong>{{ job.match_score }}%</strong><span>match</span></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress" style="width:{{ job.match_score }}%"></div>
+                        </div>
+                    </div>
+                    <div class="score-breakdown">
+                        <div class="breakdown-item"><span>TF-IDF</span><strong>{{ job.tfidf_score|round(2) }}%</strong>
+                        </div>
+                        <div class="breakdown-item"><span>SKILLS</span><strong>{{ job.skill_match_score|round(2)
+                                }}%</strong></div>
+                        <div class="breakdown-item"><span>EXPERIENCE</span><strong>{{ job.experience_score|round(2)
+                                }}%</strong></div>
+                    </div>
+                    <div class="job-columns">
+                        <div class="job-detail-block">
+                            <h4>✓ MATCHED SKILLS</h4>
+                            <div class="skill-list">
+                                {% if job.matched_skills %}
+                                {% for skill in job.matched_skills.split(', ') %}
+                                <span class="skill matched">{{ skill }}</span>
+                                {% endfor %}
+                                {% else %}
+                                <span class="none">No matched skills</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="job-detail-block">
+                            <h4>△ SKILL GAPS</h4>
+                            <div class="skill-list">
+                                {% if job.missing_skills %}
+                                {% for skill in job.missing_skills.split(', ') %}
+                                <span class="skill missing">{{ skill }}</span>
+                                {% endfor %}
+                                {% else %}
+                                <span class="skill matched">All required skills matched</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="why-match">
+                        <div class="why-visual"><span>{{ job.match_score }}%</span><small>FIT</small></div>
+                        <div>
+                            <span class="eyebrow">WHY THIS JOB?</span>
+                            <h4>Explainable recommendation</h4>
+                            <p>{{ job.job_reason }}</p>
+                        </div>
+                    </div>
+                    <div class="learning-box">
+                        <div>
+                            <div class="learning-title">NEXT LEARNING SIGNAL</div>
+                            {% if job.learning_suggestions %}
+                            {% for suggestion in job.learning_suggestions %}
+                            <div class="learning-item">◆ {{ suggestion }}</div>
+                            {% endfor %}
+                            {% else %}
+                            <div class="learning-item">✓ No additional learning required.</div>
+                            {% endif %}
+                        </div>
+                        <div class="target-role">TARGET ROLE<br><strong>{{ job.job_title }}</strong></div>
+                    </div>
+                </article>
+                {% endfor %}
+            </section>
+            {% if not jobs|default([], true) %}
+            <section class="empty-state reveal active">
+                <div class="empty-icon">◎</div>
+                <h2>No recommendations available</h2>
+                <p>The analysis completed, but no jobs were returned. Try adding more skills or uploading a readable
+                    resume.</p>
+                <a href="{{ url_for('home') }}#get-started" class="primary-btn">UPDATE PROFILE →</a>
+            </section>
+            {% endif %}
+            <section class="career-loop reveal">
+                <div>
+                    <span class="eyebrow">CAREER INTELLIGENCE LOOP</span>
+                    <h2>Turn the gap into the next match.</h2>
+                    <p>Use your missing skills as the next learning target, update your resume, and run the intelligence
+                        loop again.</p>
+                </div>
+                <div class="loop-track">
+                    <span>PROFILE</span><i>→</i><span>MATCH</span><i>→</i><span>SKILL
+                        GAP</span><i>→</i><span>LEARN</span><i>→</i><span>RE-MATCH</span>
+                </div>
+            </section>
+        </main>
+        <footer class="app-footer premium-app-footer">
+            <strong>SKILLMATCH AI</strong>
+            <span>AI • MACHINE LEARNING • CAREER INTELLIGENCE</span>
+            <a href="{{ url_for('report') }}">VIEW CAREER REPORT →</a>
+            <span>© 2026 SKILLMATCH AI • Academic Mini Project</span>
+        </footer>
+    </div>
+</body>
+
+</html>
